@@ -73,7 +73,7 @@ export default function ElectionNew() {
 
   const [uploadingKey, setUploadingKey] = useState(null) // `${id}:${field}` 업로드 중 표시
 
-  // 이미지 파일 업로드 (포스터/상세 설명 공용) — Storage 우선, 실패 시 압축 dataURL 폴백
+  // 이미지 파일 업로드 (포스터/상세 설명 공용) — 압축 dataURL을 선거 문서에 함께 저장
   async function uploadImage(id, field, file) {
     if (!file) return
     setUploadingKey(`${id}:${field}`)
@@ -93,8 +93,7 @@ export default function ElectionNew() {
 
   async function save() {
     if (!valid || saving) return
-    // Firestore 문서 1MB 한도 방어 — 문서에 직접 담기는 이미지(dataURL 폴백) 총량이 크면 안내
-    // (Storage에 올라간 경우는 짧은 URL이라 용량 부담이 없다.)
+    // Firestore 문서 1MB 한도 방어 — 압축 이미지(dataURL) 총량이 크면 안내
     const imgBytes = candidates.reduce(
       (s, c) => s + (c.posterUrl?.length || 0) + (c.pledgeImageUrl?.length || 0),
       0
@@ -174,7 +173,7 @@ export default function ElectionNew() {
                 <p className="text-xs text-red-500 mt-1">{codeErr}</p>
               ) : (
                 <p className="text-xs text-slate-500 mt-1">
-                  이 코드로 다른 기기에서 투표를 찾아 들어와요. 학생·동료 선생님께 알려주세요.
+                  4자리 코드는 투표를 찾는 용도입니다. 교사 관리 복구에는 별도의 관리 복구키가 필요합니다.
                 </p>
               )}
             </div>

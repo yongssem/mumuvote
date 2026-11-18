@@ -16,8 +16,8 @@ export default function Voting() {
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
-    getElection(id).then(setElection)
-    getClass(id, classId).then((k) => setVoters(k?.voters || []))
+    getElection(id).then(setElection).catch(() => {})
+    getClass(id, classId).then((k) => setVoters(k?.voters || [])).catch(() => {})
   }, [id, classId])
 
   const currentVoter = useMemo(

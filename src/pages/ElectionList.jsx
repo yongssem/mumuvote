@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import Page from '../components/Page'
+import TeacherRecovery from '../components/TeacherRecovery'
 import { listMyElections, findElectionsByCode } from '../lib/elections'
 
 // 투표 선택 — 이 기기에서 만든 투표는 바로 보이고, 다른 투표는 4자리 코드로 찾는다.
@@ -48,13 +49,13 @@ export default function ElectionList() {
   return (
     <Page
       title="투표 선택"
-      subtitle="이 기기에서 만든 투표가 보여요. 다른 투표는 4자리 코드로 찾을 수 있어요."
+      subtitle="이 기기에서 만든 투표가 보여요. 4자리 코드는 투표 찾기용이며, 다른 기기에서 관리하려면 관리 복구키가 필요해요."
     >
       {/* 코드로 찾기 */}
       <div className="card p-5">
         <label className="label">4자리 코드로 투표 찾기</label>
         <p className="text-xs text-slate-500 mb-2">
-          다른 기기에서 만든 투표는 선생님께 받은 <b>4자리 코드</b>를 입력해 들어갑니다.
+          <b>4자리 코드</b>는 투표 찾기용입니다. 다른 기기에서 관리하려면 아래에 <b>관리 복구키</b>를 입력하세요.
         </p>
         <div className="flex flex-col sm:flex-row gap-2">
           <input
@@ -107,6 +108,7 @@ export default function ElectionList() {
         )}
       </div>
 
+      <TeacherRecovery />
       {/* 내가 만든 투표 */}
       <div className="flex items-center justify-between mt-8 mb-3">
         <h2 className="font-bold text-lg">이 기기에서 만든 투표</h2>
@@ -160,7 +162,7 @@ export default function ElectionList() {
 
       <p className="text-xs text-slate-500 mt-6">
         ※ 투표는 서버에 저장돼 있어요. 기기를 바꾸거나 목록에서 사라져도{' '}
-        <b>4자리 코드로 언제든 다시 들어갈 수 있습니다.</b>
+        <b>교사 관리는 따로 보관한 관리 복구키로 복구합니다. 4자리 코드는 관리 복구키가 아닙니다.</b>
       </p>
     </Page>
   )

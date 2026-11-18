@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import Page from '../components/Page'
+import TeacherRecovery from '../components/TeacherRecovery'
 import { getElection, listClasses, createClass, uid } from '../lib/elections'
 
 // 반 선택/등록 — 이미 만든 반이 있으면 목록에서 이어가고, 없거나 원할 때만 새로 등록
@@ -24,8 +25,8 @@ export default function ClassSetup() {
   }
 
   useEffect(() => {
-    getElection(id).then(setElection)
-    reload()
+    getElection(id).then(setElection).catch(() => {})
+    reload().catch(() => setClasses([]))
   }, [id])
 
   // "학번 이름" 형식으로 파싱 (예: "6101 김민준"). 숫자가 없으면 이름만.
@@ -69,6 +70,7 @@ export default function ClassSetup() {
     return (
       <Page title="우리 반 · 투표인단 등록" subtitle={election.name} maxWidth="max-w-2xl">
         <div className="space-y-5">
+          <TeacherRecovery electionId={id} />
           <div className="card p-5">
             <label className="label">반 이름</label>
             <input
@@ -134,6 +136,7 @@ export default function ClassSetup() {
       subtitle={`${election.name} · 이어서 진행할 반을 고르거나 새 반을 등록하세요.`}
       maxWidth="max-w-2xl"
     >
+      <TeacherRecovery electionId={id} />
       <div className="flex justify-end mb-4">
         <button className="btn-primary" onClick={() => setMode('new')}>
           + 새 반 등록

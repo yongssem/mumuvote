@@ -27,7 +27,7 @@ export default function ResultsAll() {
   }
 
   useEffect(() => {
-    load()
+    load().catch(() => {})
   }, [id])
 
   const ranked = election?.voteMode === 'ranked'

@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Vote data is served by the capability-checking server gateway.
+    match /mumuvote_elections/{document=**} { allow read, write: if false; }
+    match /mumuvote_access/{document=**} { allow read, write: if false; }
+    match /mumuvote_codes/{document=**} { allow read, write: if false; }
+  }
+}

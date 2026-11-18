@@ -25,7 +25,7 @@ export default function Guide() {
     <p className="text-indigo-200 text-sm font-bold">STEP 0{step+1} / 04</p><h2 className="text-2xl font-extrabold mt-5">{steps[step][0]}</h2><p className="text-indigo-100 leading-relaxed mt-4">{steps[step][1]}</p>
     <div className="mt-8 rounded-2xl bg-indigo-900 border border-indigo-300 p-4 text-sm leading-relaxed">{[
      '단순 선택은 정해진 개수만큼 고르고, 순위투표는 선호하는 순서대로 골라요. 여러 개를 고르는 경우 모두 골라야 제출할 수 있어요.',
-     '4자리 코드는 다른 기기에서 같은 투표를 찾을 때 사용해요. 학생의 개인 참여 링크는 명단 등록 후 선택지 화면에서 복사해요.',
+     '4자리 코드는 투표를 찾는 용도입니다. 교사 관리는 별도로 보관한 관리 복구키가 필요해요. 학생은 명단 등록 후 복사한 참여 링크를 사용해요.',
      '이 연습에서는 단순 선택 한 표를 보내요. 실제 투표도 선택 내용을 확인하고 제출하세요.',
      '순위투표는 고르는 개수가 N개일 때 1등 N점부터 마지막 1점까지 더해요. 동점이면 미리 정한 기준을 확인하고 이야기해요.',
     ][step]}</div>

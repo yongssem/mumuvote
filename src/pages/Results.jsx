@@ -31,7 +31,7 @@ export default function Results() {
   }
 
   useEffect(() => {
-    load()
+    load().catch(() => {})
   }, [id, classId])
 
   if (!election || !rows) return <Page title="집계 중…" />
