@@ -17,6 +17,13 @@ export default function Landing() {
       <p className="text-slate-600 text-base sm:text-lg mt-6 leading-relaxed max-w-md">학급 활동부터 우리 반 약속, 대표 선거까지.<br/>서로의 생각을 살펴보고 투표로 의견을 모아요.</p>
       <div className="flex flex-col sm:flex-row gap-3 mt-8"><Link className="btn-primary" to="/elections/new">새 투표 만들기 <span aria-hidden="true">↗</span></Link><Link className="btn-ghost" to="/elections">코드로 투표 찾기</Link></div>
       <Link to="/guide" className="inline-block mt-6 text-sm font-bold text-slate-600 underline underline-offset-4">처음이라면? 연습 투표로 배워요 →</Link>
+      <details className="landing-updates mt-4 max-w-md rounded-xl border border-indigo-200 bg-white/80 px-3 text-sm text-slate-700">
+        <summary className="cursor-pointer py-3 font-bold focus-visible:outline focus-visible:outline-2">업데이트 내역 · <time dateTime="2026-12-02">2026.12.02</time></summary>
+        <ul className="list-disc space-y-1 px-6 pb-3 leading-relaxed">
+          <li>첫 화면에서 최근 업데이트 날짜와 변경 내역을 확인할 수 있어요.</li>
+          <li><time dateTime="2026-11-19">2026.11.19</time> · 새 투표에 역할별 서버 접근 권한을 적용했어요.</li>
+        </ul>
+      </details>
      </div>
      <div className="sample-board" aria-label="학급 활동 투표 화면 예시">
       <div className="flex justify-between items-center gap-2"><span className="text-xs font-bold text-primary bg-indigo-50 rounded-full px-3 py-1.5">이렇게 의견을 모아요</span><span className="text-xs text-slate-500">화면 예시</span></div>
